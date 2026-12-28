@@ -1,0 +1,12 @@
+{
+  "name": "second-listen",
+  "private": true,
+  "version": "1.0.0",
+  "description": "On-demand video speed and replay controls for Chrome",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "check": "npm test && npm run build"
+  },
+  "engines": {"node": ">=22.15.0"}
+}

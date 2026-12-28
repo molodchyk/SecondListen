@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Second Listen</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="src/core.js"></script>
+  <script defer src="src/lang.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/bridge.js"></script>
+  <script defer src="src/store.js"></script>
+  <script defer src="src/ui.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="rewind" viewBox="0 0 32 32"><path d="M3 19a13 13 0 1 0 2.8-11.4L4 9.5M5.5 3.2 4 9.5h6.4"/></symbol>
+    <symbol id="settingsIcon" viewBox="0 0 26 26"><path d="M2 5h8m6 0h8M2 13h15m6 0h1M2 21h4m6 0h12"/><circle cx="13" cy="5" r="2.7"/><circle cx="20" cy="13" r="2.7"/><circle cx="9" cy="21" r="2.7"/></symbol>
+    <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M12 5.3V12l5.2 2.4"/></symbol>
+    <symbol id="backIcon" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  </svg>
+  <section id="demo" hidden aria-labelledby="demoTitle">
+    <header class="demoHead"><h2 id="demoTitle" data-i="tryIt"></h2><label class="fileButton"><span data-i="localFile"></span><input id="file" type="file" accept="audio/*,video/*"></label></header>
+    <video id="lesson" controls playsinline preload="none" disablepictureinpicture></video>
+    <p id="demoHint" data-i="demoHint"></p>
+    <button id="sample" type="button" class="link" data-i="sample" hidden></button>
+  </section>
+  <main id="panel" aria-labelledby="brand">
+    <header class="top">
+      <svg class="brandIcon" viewBox="0 0 32 32" aria-hidden="true">
+        <use href="#rewind"/><path fill="currentColor" stroke="none" d="M12.5 11.6Q12.5 9.6 14.3 10.6L22 15.1Q23.8 16.1 22 17.1L14.3 21.6Q12.5 22.6 12.5 20.6Z"/>
+      </svg>
+      <h1 id="brand">Second Listen</h1>
+      <button id="settings" type="button" class="iconButton" aria-controls="preferences" aria-expanded="false">
+        <svg id="gear" viewBox="0 0 26 26" aria-hidden="true"><use href="#settingsIcon"/></svg>
+        <svg id="back" viewBox="0 0 24 24" aria-hidden="true" hidden><use href="#backIcon"/></svg>
+      </button>
+    </header>
+    <section id="controls" hidden>
+      <div id="pickerRow" hidden><select id="picker" data-aria="player"></select></div>
+      <div class="speed">
+        <button id="minus" type="button" class="circle" data-aria="slower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+        <button type="button" id="rate" data-aria="normal">1×</button>
+        <button id="plus" type="button" class="circle" data-aria="faster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></button>
+      </div>
+      <div class="graduated">
+        <div id="scale" aria-hidden="true"><div id="ticks"></div><i id="needle"></i></div>
+        <input id="slider" type="range" min="0" max="400" step="1" value="100" data-aria="speed">
+      </div>
+      <div class="presets" role="group" data-aria="speed">
+        <button data-rate="0.5" type="button">0.5×</button><button data-rate="1" type="button">1×</button>
+        <button data-rate="1.5" type="button">1.5×</button><button data-rate="2" type="button">2×</button><button data-rate="3" type="button">3×</button>
+      </div>
+      <button id="replay" type="button">
+        <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#rewind"/></svg>
+        <span id="replayLabel"></span><kbd id="binding" dir="ltr"></kbd>
+      </button>
+      <p id="after"></p>
+      <div class="timing">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#clockIcon"/></svg>
+        <span id="left"></span><span id="saved"></span>
+      </div>
+      <form id="plan" novalidate>
+        <label for="minutes" data-i="finish"></label>
+        <input type="text" inputmode="decimal" id="minutes" spellcheck="false" maxlength="7" autocomplete="off" aria-describedby="unit planHint">
+        <span id="unit" data-i="min"></span>
+        <button id="apply" type="submit"></button>
+      </form>
+      <p id="planHint" class="hint" hidden></p>
+    </section>
+    <section id="empty" class="empty" hidden>
+      <svg viewBox="0 0 72 56" aria-hidden="true"><rect x="4" y="5" width="64" height="46" rx="8"/><path fill="currentColor" stroke="none" d="M30 17l17 11-17 11z"/></svg>
+      <h2 id="emptyTitle"></h2><p id="help"></p>
+      <button class="primary" type="button" id="rescan" data-i="retry"></button>
+      <button class="link" type="button" data-demo data-i="example"></button>
+    </section>
+    <section id="preferences" hidden>
+      <h2 data-i="prefs"></h2>
+      <label class="choice"><span data-i="length"></span><select id="seconds" data-option="seconds"></select></label>
+      <label class="choice"><span data-i="limit"></span><select id="cap" data-option="cap"></select></label>
+      <label class="choice"><span data-i="increment"></span><select id="step" data-option="step"></select></label>
+      <label class="choice"><span data-i="cc"></span><input type="checkbox" data-option="captions" id="captions"></label>
+      <label class="choice"><span data-i="tip"></span><input type="checkbox" data-option="notices" id="notices"></label>
+      <p class="hint" data-i="prefHint"></p>
+      <details id="keys"><summary data-i="shortcuts"></summary><dl id="keyList"></dl>
+        <button id="rebind" class="link" type="button" data-i="rebind"></button></details>
+      <div class="actions"><button type="button" class="link" data-demo data-i="example"></button>
+        <button id="backBtn" type="button" class="secondary" data-i="done"></button></div>
+    </section>
+    <p id="note" role="status" hidden></p>
+    <div id="failure" role="alert" hidden><span data-i="writeFailed"></span> <button id="retrySave" type="button" class="link" data-i="retry"></button></div>
+    <span id="sync" class="sr" role="status"></span>
+  </main>
+</body>
+</html>

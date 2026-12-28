@@ -1,0 +1,17 @@
+Du schaust ein Video mit 1,5× und hast einen Satz verpasst? Mit Alt + J hörst du die letzten 10 Sekunden im Normaltempo. An derselben Stelle schaltet Second Listen automatisch auf 1,5× zurück. War das Video vorher angehalten, pausiert es dort wieder.
+
+Das passende Tempo für Vorlesungen, Interviews und Podcasts
+• Stelle mit der Skala, den Tasten oder den Tastenkürzeln ein Tempo von 0,5× bis 3× ein. Ein Klick auf die große Zahl setzt das Tempo auf 1× zurück.
+• Sieh, wie viel Zeit noch bleibt und wie viel du gegenüber dem Normaltempo sparst.
+• Gib an, wie viel Zeit du hast. Für 30 Minuten Video in 15 Minuten wählst du „Auf 2×“. Die Schätzung gilt bei ununterbrochener Wiedergabe.
+
+Schwierige Stellen noch einmal hören
+• Wiederhole 5, 10, 15, 20 oder 30 Sekunden. Lege für die Wiederholung ein Höchsttempo von 0,5× bis 1,5× fest. Läuft das Video schon langsamer, bleibt es dabei.
+• Blende auf Wunsch nur während der Wiederholung Untertitel ein. Dafür braucht der Player eine eigene Untertitelspur.
+• Drücke erneut Alt + J, um sofort zurückzuspringen. Wenn du selbst pausierst, springst oder das Tempo änderst, hat das Vorrang.
+
+Starte ein Video oder eine Audiodatei und öffne Second Listen in der Chrome-Symbolleiste. Bei mehreren Playern kannst du einen auswählen. In den Einstellungen findest du ein Beispielvideo. Auf der Beispielseite kannst du auch eine lokale Datei öffnen. Bereits belegte Tastenkürzel lassen sich in Chrome ändern.
+
+Funktioniert mit kompatiblen HTML5-Playern. Manche Websites setzen das Tempo selbst. Bei eingebetteten Videos anderer Anbieter, internen Browserseiten und Medien ohne Rückspulfunktion gibt es Einschränkungen. Öffne ein eingebettetes Video möglichst auf der Originalseite.
+
+Kein Konto, kein Tracking und kein Hochladen deiner Medien. Die Erweiterung wird auf deinen Befehl aktiv. Einstellungen bleiben in diesem Chrome-Profil. Nach der Deinstallation öffnet sich eine freiwillige Umfrage. Du kannst sie schließen, ohne etwas zu senden.

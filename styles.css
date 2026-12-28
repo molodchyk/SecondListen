@@ -1,0 +1,157 @@
+@font-face {
+  font-family: Lexend;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/Lexend.woff2") format("woff2");
+}
+:root {
+  --ink: #0a1220;
+  --white: #fcfcff;
+  --muted: #b5c1d5;
+  --line: #637792;
+  --accent: #60f3c9;
+  --deep: #123737;
+  --focus: #e5baff;
+  --warn: #ffcc98;
+  --rule: 1px solid var(--line);
+  font: 450 16px/1.35 Lexend, "Segoe UI", Arial, sans-serif;
+  color: var(--white);
+  background: var(--ink);
+  color-scheme: dark;
+}
+* { box-sizing: border-box }
+body,h1,h2,p,dl,dd { margin: 0 }
+body { width: 368px; min-height: 182px; font: inherit; font-variant-numeric: tabular-nums }
+button,input,select,kbd { font: inherit; color: inherit; margin: 0 }
+button { border: 0; background: none; padding: 0; color: var(--white); line-height: 1.15; cursor: pointer; border-radius: 9px }
+button:disabled { cursor: default; opacity: .48 }
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.fileButton:focus-within {
+  outline: 2px solid var(--focus); outline-offset: 3px
+}
+[hidden] { display: none !important }
+.symbols,.sr { width: 1px; height: 1px; position: absolute; overflow: hidden; clip-path: inset(50%) }
+svg { display: block; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+#panel { width: 100%; padding: 0 15px 18px; background: var(--ink) }
+.top { height: 69px; display: flex; align-items: center; padding: 2px 0 0 6px; gap: 9px; border-bottom: var(--rule) }
+.brandIcon { height: 34px; width: 34px; color: var(--accent); stroke-width: 3.2 }
+h1 { font-size: 24px; font-weight: 750; line-height: 1.15; letter-spacing: -.65px; white-space: nowrap }
+.iconButton { margin-left: auto; width: 40px; height: 40px; margin-right: -4px; display: grid; place-items: center }
+.iconButton svg { width: 28px; height: 28px; stroke-width: 1.65 }
+.iconButton:hover,.circle:not(:disabled):hover,.presets button:hover { color: var(--accent); background: #19293b }
+.speed { display: grid; grid-template-columns: 51px 1fr 51px; align-items: center; height: 110px; padding: 4px 2px 0 }
+.circle { display: grid; place-items: center; width: 51px; height: 51px; border-radius: 50%; border: 2px solid var(--muted) }
+.circle svg { width: 26px; height: 26px; stroke-width: 2.8 }
+#rate { font-size: 80px; font-weight: 780; letter-spacing: -2px; height: 94px; min-width: 0; line-height: 1; padding-bottom: 5px }
+#rate.wide { font-size: 66px; letter-spacing: -1.5px }
+#rate:hover { color: var(--accent) }
+.graduated { height: 33px; position: relative; margin-inline: 8px; cursor: pointer; touch-action: none }
+#scale { position: absolute; inset: 0 8px; pointer-events: none }
+#ticks { height: 100%; display: flex; align-items: center; justify-content: space-between; margin-inline: -1px }
+#ticks i, #needle { display: block; width: 1.5px; background: var(--line); height: 8px }
+#ticks i:nth-child(4n+1) { height: 13px }
+#ticks i:nth-child(8n+1) { height: 27px; width: 2px; background: #8e9eb9 }
+#needle { width: 3.5px; border-radius: 2px; position: absolute; height: 100%; top: 0; left: 25%; transform: translateX(-50%); background: var(--accent) }
+#slider { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; background: transparent }
+#slider::-webkit-slider-thumb { width: 16px; height: 32px; appearance: none }
+.graduated:focus-within { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 3px }
+.presets { display: flex; margin: 2px 16px 14px; justify-content: space-between; height: 32px; align-items: center }
+.presets button { width: 56px; padding: 3px 0 4px; font-size: 16px; line-height: 1; font-weight: 500; border-radius: 7px; position: relative }
+.presets button:first-child { margin-left: -27px }
+.presets button:last-child { margin-right: -27px }
+.presets button[aria-pressed=true] { color: var(--accent); background: #155048; font-weight: 750 }
+.presets button::after { content: ''; position: absolute; inset: -4px 0 }
+#replay,.primary { width: 100%; height: 59px; display: flex; align-items: center; justify-content: center; gap: 11px; background: var(--accent);
+  color: var(--ink); font-size: 21px; font-weight: 720; border-radius: 12px; padding: 0 10px 0 15px; letter-spacing: -.6px }
+#replay svg { height: 30px; width: 30px; stroke-width: 3.4 }
+#replay kbd { text-align: center; display: inline-block; font-size: 15px; line-height: 1; border: 1.6px solid currentColor; padding: 4px 7px;
+  border-radius: 5px; margin-left: auto; font-weight: 650; letter-spacing: -.3px; white-space: nowrap }
+#replay.compact { font-size: 18px; gap: 7px }
+#replay.tiny { font-size: 16px; gap: 6px }
+#replay kbd.long { font-size: 12px }
+#replay:not(:disabled):hover,.primary:hover { background: #94ffdd }
+#replay[data-state=replay] { background: #b0fbe7 }
+#after { color: var(--muted); text-align: center; font-size: 16px; line-height: 1.2; min-height: 43px; padding: 9px 0 10px }
+.timing { display: flex; gap: 8px; align-items: center; border-block: var(--rule); min-height: 58px; padding: 11px 1px }
+.timing svg { width: 26px; height: 26px; stroke-width: 1.8 }
+#left { font-size: 20px; letter-spacing: -.6px; font-weight: 680; white-space: nowrap }
+#saved { color: var(--muted); font-size: 17px; margin-left: auto; letter-spacing: -.3px; white-space: nowrap }
+.timing.compact #left,.timing.compact #saved { font-size: 15px }
+#plan { display: flex; align-items: center; gap: 9px; margin-top: 15px; font-size: 19px; font-weight: 600; letter-spacing: -.55px; white-space: nowrap }
+#minutes { height: 40px; width: 70px; text-align: center; font-weight: 720; font-size: 22px; background: transparent; border: 1.5px solid var(--muted); border-radius: 8px; padding: 0 2px }
+#minutes.wide { font-size: 16px }
+#minutes[aria-invalid=true] { border-color: var(--warn) }
+#apply,.secondary { min-height: 42px; margin-left: auto; color: var(--accent); background: var(--deep);
+  font-size: 20px; font-weight: 730; border-radius: 10px; padding: 6px 9px; min-width: 112px; letter-spacing: -.6px }
+#apply:not(:disabled):hover,.secondary:hover { background: #16544e }
+#apply.compact { font-size: 16px }
+#planHint { margin-top: 8px }
+#note,#failure { line-height: 1.45; color: var(--warn); font-size: 14px; padding: 11px 2px 1px }
+#note.success { color: var(--accent) }
+#failure button { padding: 0 }
+#pickerRow { padding-top: 12px }
+#picker { width: 100%; font-size: 14px }
+select { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--ink); color: var(--white); font-size: 16px; font-weight: 520 }
+.empty { padding: 27px 7px 0; text-align: center }
+.empty svg { width: 64px; margin: auto auto 15px; color: var(--accent); stroke-width: 3.5 }
+h2 { font-size: 21px; letter-spacing: -.55px; font-weight: 660 }
+.empty p { font-size: 15px; color: var(--muted); line-height: 1.5; margin: 10px 0 22px }
+.empty .primary { height: 44px; margin-bottom: 6px; font-size: 17px }
+.link { font-size: 15px; color: var(--accent); cursor: pointer; padding: 9px 3px }
+.link:hover { text-decoration: underline }
+#preferences h2 { padding: 14px 0 9px }
+.choice,.actions,#keys dl > div { display: flex; align-items: center; justify-content: space-between; min-height: 47px; font-size: 15px; gap: 12px }
+.choice input { width: 20px; height: 20px; accent-color: var(--accent); cursor: pointer; flex: none }
+.choice select { min-width: 91px }
+.hint { color: var(--muted); font-size: 13px; line-height: 1.5; font-weight: 400 }
+#keys { margin: 13px 0; padding-block: 12px; border-block: 1px solid #485b72 }
+summary { cursor: pointer; font-size: 15px; color: var(--white) }
+#keys dl { padding-top: 8px }
+#keys dl > div { font-size: 14px; min-height: 29px; color: var(--muted) }
+.actions .secondary { min-width: 90px; font-size: 17px }
+html.preview { background: #111e2f }
+.preview body { width: 100%; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 688px) 368px; align-items: center; justify-content: center; gap: clamp(22px, 3vw, 48px); padding: 34px }
+.preview #panel { border-radius: 20px; box-shadow: 0 20px 70px #0004,0 0 0 1px #8da6c326 }
+#demo { min-width: 0 }
+.demoHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px }
+.demoHead h2 { font-weight: 670; font-size: clamp(21px, 2.1vw, 31px); letter-spacing: -.9px }
+.fileButton { cursor: pointer; position: relative; color: var(--accent); font-size: 14px; padding: 8px 12px; border: 1px solid #75bbae80; border-radius: 9px; overflow: hidden }
+.fileButton:hover { background: var(--deep) }
+.fileButton input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0 }
+#lesson { width: 100%; display: block; border-radius: 14px; aspect-ratio: 16/9; object-fit: contain; background: #08111e }
+#demoHint { margin-top: 16px; font-size: 15px; color: var(--muted); line-height: 1.5 }
+@media (max-width: 890px) {
+  .preview body { display: flex; flex-direction: column; padding: 21px 12px; gap: 18px; justify-content: flex-start }
+  .preview #panel { max-width: 368px }
+  #demo { width: min(100%, 480px) }
+  .demoHead { margin: 0 0 12px }
+  .demoHead h2 { font-size: 18px }
+  #demoHint { margin-top: 9px; font-size: 13px }
+  .fileButton { font-size: 12px; padding: 6px 8px }
+}
+@media (max-width: 359px) {
+  .preview body { padding-inline: 4px }
+  #panel { padding-inline: 12px }
+  h1 { font-size: 21px }
+  #rate { font-size: 69px }
+  #rate.wide { font-size: 55px }
+  #saved { font-size: 14px }
+  #left { font-size: 17px }
+  #plan { font-size: 16px; gap: 7px }
+  #minutes { width: 56px }
+  #apply { min-width: 91px; font-size: 17px }
+  .presets button { font-size: 14px }
+  #replay { font-size: 17px; padding-inline: 10px; gap: 7px }
+  #replay kbd { font-size: 12px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  button { transition: color .12s,background-color .12s,transform .12s }
+  button:not(:disabled):active { transform: scale(.98) }
+  #needle { transition: left .1s }
+  .graduated:active #needle { transition: none }
+}
+@media (forced-colors:active) {
+  button { border: 1px solid ButtonText }
+  #needle,#ticks i { background: CanvasText }
+  .presets button[aria-pressed=true] { outline: 2px solid Highlight }
+}

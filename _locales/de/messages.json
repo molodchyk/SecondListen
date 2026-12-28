@@ -1,0 +1,9 @@
+{
+  "appName": {"message":"Videogeschwindigkeit und Wiederholung — Second Listen"},
+  "appDescription": {"message":"Passe das Videotempo an deine Zeit an. Höre die letzte Stelle in Ruhe noch einmal und kehre automatisch zu deinem Tempo zurück."},
+  "openController": {"message":"Second Listen · Videotempo und Wiederholung"},
+  "replay": {"message":"Letzte Sekunden wiederholen oder zur alten Position zurückkehren"},
+  "slower": {"message":"Langsamer abspielen"},
+  "faster": {"message":"Schneller abspielen"},
+  "normal": {"message":"Zum Normaltempo zurückkehren"}
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+output/
+*.tmp
+*.log
+.DS_Store
+desk.app.json
+*.dat
+*.wav
+*.zip
+*.pem
+*.key
+.env
+.env.*
+Thumbs.db

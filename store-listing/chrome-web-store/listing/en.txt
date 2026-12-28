@@ -1,0 +1,17 @@
+Watching at 1.5× and missed a sentence? Press Alt + J to hear the last 10 seconds at normal speed. When you reach the same point, Second Listen returns to 1.5× automatically. If you started from pause, it pauses again at your original position.
+
+Choose a pace for a lecture, interview or podcast
+• Adjust playback from 0.5× to 3× with the speed ruler, presets or shortcuts. Select the large number to reset to 1×.
+• See how much listening time is left and how much you save compared with normal speed.
+• Enter the time you have. With 30 minutes of video left and 15 minutes to watch, select Set 2×. The estimate assumes uninterrupted playback.
+
+Hear a difficult passage again
+• Choose a replay length of 5, 10, 15, 20 or 30 seconds. Set a replay speed limit from 0.5× to 1.5×. Slower playback stays slow.
+• Optionally show built-in captions just during replay. The player needs a native subtitle or caption track.
+• Press Alt + J again to return immediately. Your own pause, seek or speed change takes priority.
+
+Start a video or audio track, then open Second Listen in the Chrome toolbar. If there are several players, choose one in the popup. You can try the included lesson or open a local file from the sample page. Change conflicting shortcuts in Chrome’s extension settings.
+
+Works on compatible HTML5 players. Some sites override playback controls. Cross-site embeds, browser pages and players without a seekable range have limits. Try opening an embedded video on its original page.
+
+No account, tracking or media upload. The extension runs when you invoke it and saves preferences in this Chrome profile. After removal, an optional feedback page opens. You can close it without sending anything.

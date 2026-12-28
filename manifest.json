@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "short_name": "SecondListen",
+  "description": "__MSG_appDescription__",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "default_locale": "en",
+  "incognito": "not_allowed",
+  "icons": {"16":"icons/16.png", "32":"icons/32.png", "48":"icons/48.png", "128":"icons/128.png"},
+  "action": {
+    "default_title": "__MSG_openController__",
+    "default_popup": "index.html",
+    "default_icon": {"16":"icons/16.png", "32":"icons/32.png", "48":"icons/48.png", "128":"icons/128.png"}
+  },
+  "background": {"service_worker": "worker.js"},
+  "permissions": ["activeTab", "scripting", "storage"],
+  "commands": {
+    "replay": {"suggested_key":{"default":"Alt+J"}, "description":"__MSG_replay__"},
+    "slower": {"suggested_key":{"default":"Alt+Comma"}, "description":"__MSG_slower__"},
+    "faster": {"suggested_key":{"default":"Alt+Period"}, "description":"__MSG_faster__"},
+    "normal": {"description":"__MSG_normal__"},
+    "_execute_action": {"suggested_key":{"default":"Alt+Shift+J"}}
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; connect-src 'none'; img-src 'self'; media-src 'self' blob:; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appName": {"message":"Video Speed Controller — Second Listen"},
+  "appDescription": {"message":"Set your video speed, see real time left and replay a missed line at normal speed. Then return to your pace automatically."},
+  "openController": {"message":"Second Listen · Video speed and replay"},
+  "replay": {"message":"Replay the last few seconds or return to the original position"},
+  "slower": {"message":"Slow down"},
+  "faster": {"message":"Speed up"},
+  "normal": {"message":"Return to normal speed"}
+}
